@@ -71,3 +71,5 @@ segments.gen
 .RData
 .Rhistory
 .Rapp.history
+
+05_results/
