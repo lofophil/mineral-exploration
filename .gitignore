@@ -1,14 +1,13 @@
-# ===== 大体量栅格/影像 —— 绝不入库 =====
+﻿# ===== 大体量栅格/影像 —— 绝不入库 =====
 *.tif
 *.tiff
 *.nc
+*.npz
 *.img
 *.hdf
 *.he5
 *.jp2
 *.dat
-
-# GDAL 生成的附属文件(就是你列表里那些 .aux.xml / .ovr)
 *.aux.xml
 *.ovr
 *.tfw
@@ -16,6 +15,11 @@
 
 # ===== 数据 / 下载 / 输出 目录 =====
 01_data/
+03_processed_data/
+03_process*/
+04_reports/
+05_results/
+deliverables/
 data/
 raw/
 downloads/
@@ -23,7 +27,9 @@ outputs/
 intermediate/
 cache/
 *.SAFE/
-*.xml/
+
+# ===== 客户敏感材料 —— 不公开 =====
+Quotation Proposal/
 
 # ===== 凭证 =====
 .netrc
@@ -33,6 +39,9 @@ cache/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# ===== IDE =====
+.vscode/
 
 # ===== ArcGIS 工程与地理数据库 =====
 *.gdb/
@@ -45,20 +54,7 @@ __pycache__/
 *.atx
 *.lock
 **/*.gdb/**
-
-# ArcGIS 备份目录
 **/.backups/
-
-# ===== 脚本生成的报告产物 =====
-04_reports/
-*.qc.csv
-
-# ===== SNAP/SAR 处理图与中间产物 =====
-graph_*.xml
-*_pre_tc.xml
-03_process*/
-
-# ===== ArcGIS 索引/缩略图残留(.gdb 里的碎文件) =====
 *.cfe
 *.cfs
 *.si
@@ -67,12 +63,13 @@ segments.gen
 *Import.xml
 **/Thumbnail/
 
-# ===== R 会话缓存(保留 .R 脚本本身) =====
+# ===== SNAP/SAR 中间产物 =====
+graph_*.xml
+*_pre_tc.xml
+
+# ===== 脚本生成的报告 =====
+*.qc.csv
+
+# ===== R 会话 =====
 .RData
 .Rhistory
-.Rapp.history
-
-05_results/
-deliverables/
-Quotation Proposal/
-.vscode/
